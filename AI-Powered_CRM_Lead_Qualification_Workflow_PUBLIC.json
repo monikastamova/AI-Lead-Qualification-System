@@ -1,0 +1,444 @@
+{
+  "name": "AI-Powered CRM Lead Qualification Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6192e5bd-8e7d-4c6b-ab9a-324b5c8c7225",
+              "name": "sumary ",
+              "value": "={{ JSON.parse($('AI Analisys').item.json.output[0].content[0].text).summary }}",
+              "type": "string"
+            },
+            {
+              "id": "17107fc0-6015-482b-b93e-f2bd89ce3ca7",
+              "name": "lead_score",
+              "value": "={{ JSON.parse($('AI Analisys').item.json.output[0].content[0].text).lead_score }}",
+              "type": "number"
+            },
+            {
+              "id": "8af4ea16-40c1-4042-b913-8cfb5486a38b",
+              "name": "priority",
+              "value": "={{ JSON.parse($('AI Analisys').item.json.output[0].content[0].text).priority }}",
+              "type": "string"
+            },
+            {
+              "id": "49d1f049-fdf5-44e1-82ac-c979f33f80d0",
+              "name": "next_action",
+              "value": "={{ JSON.parse($('AI Analisys').item.json.output[0].content[0].text).next_action }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        752,
+        -928
+      ],
+      "id": "8f66fe7d-be3a-4ef0-95d5-3a92662eaea0",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "formTitle": "Client Inquiry Form",
+        "formDescription": "Please complete the form and we'll contact you within one business day.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "fieldName": "name"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email",
+              "fieldName": "email"
+            },
+            {
+              "fieldLabel": "Company",
+              "fieldName": "company"
+            },
+            {
+              "fieldLabel": "Service",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "Consulting"
+                  },
+                  {
+                    "option": "Website Development"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Budget",
+              "fieldType": "dropdown",
+              "fieldName": "budget",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Under - 1000 EUR"
+                  },
+                  {
+                    "option": "1000 - 3000 EUR"
+                  },
+                  {
+                    "option": "3000 - 10 000 EUR"
+                  },
+                  {
+                    "option": "Over 10 000 EUR"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Urgency ",
+              "fieldType": "dropdown",
+              "fieldName": "urgency",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "This week"
+                  },
+                  {
+                    "option": "This month"
+                  },
+                  {
+                    "option": "Within 3 months"
+                  },
+                  {
+                    "option": "Just researching"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "fieldName": "message"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -48,
+        -928
+      ],
+      "id": "89c3a1c1-3efe-41b6-a8ac-bfee02762320",
+      "name": "Form Submission"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Client Leads CRM"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Company ": "={{ $json.company }}",
+            "Service ": "={{ $json.Service }}",
+            "Budget": "={{ $json.budget }}",
+            "Urgency": "={{ $json.urgency }}",
+            "Message": "={{ $json.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company ",
+              "displayName": "Company ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service ",
+              "displayName": "Service ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        -928
+      ],
+      "id": "ec486e41-16cd-4b8e-90ea-81b31340cbe0",
+      "name": "Google Shteets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Configure in n8n"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an AI Sales Assistant.\n\nAnalyze the following lead and provide:\n\n1. Summary (2-3 sentences)\n2. Lead Score (from 1 to 10)\n3. Priority (High, Medium or Low)\n4. Recommended Next Action\n\nLead Information:\n\nName: {{ $json.Name }}\nCompany: {{ $json['Company '] }}\nService: {{ $json['Service '] }}\nBudget: {{ $json.Budget }}\nUrgency: {{ $json.Urgency }}\nMessage: {{ $json.Message }}\n\nReturn ONLY valid JSON.\n\nUse exactly this structure:\n\n{\n  \"summary\": \"...\",\n  \"lead_score\": 0,\n  \"priority\": \"High\",\n  \"next_action\": \"...\"\n}\n\nDo not add markdown.\nDo not use ```json.\nReturn only the JSON object."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        400,
+        -928
+      ],
+      "id": "537d8cbd-3225-4934-bb98-556117cda998",
+      "name": "AI Analisys",
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Configure in n8n"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "db7f8848-5da0-404f-b377-bd924eaebfea",
+              "leftValue": "={{ $('Google Shteets').item.json.Budget }}",
+              "rightValue": "Over 10 000 EUR",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        -928
+      ],
+      "id": "bd94cb53-4e95-4592-80ae-855487eb3f24",
+      "name": "IF"
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@example.com",
+        "subject": "=High Priority Lead - {{ $('Google Shteets').item.json.Name }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; background-color: #f6f7f9; padding: 24px;\">\n\n  <div style=\"background-color: #ffffff; padding: 28px; border-radius: 10px;\">\n\n    <h2 style=\"margin-top: 0;\">\n      🚨 High Priority Lead\n    </h2>\n\n    <p style=\"color: #555;\">\n      A new high-value sales opportunity has been identified.\n    </p>\n\n    <hr style=\"border: none; border-top: 1px solid #eeeeee; margin: 24px 0;\">\n\n    <h3>Contact Information</h3>\n\n    <p>\n      <strong>Name:</strong><br>\n      {{ $('Google Shteets').item.json.Name }}\n    </p>\n\n    <p>\n      <strong>Company:</strong><br>\n      {{ $('Google Shteets').item.json['Company '] }}\n    </p>\n\n    <p>\n      <strong>Email:</strong><br>\n      {{ $('Google Shteets').item.json.Email }}\n    </p>\n\n    <hr style=\"border: none; border-top: 1px solid #eeeeee; margin: 24px 0;\">\n\n    <h3>Project Details</h3>\n\n    <p>\n      <strong>Service:</strong><br>\n      {{ $('Google Shteets').item.json['Service '] }}\n    </p>\n\n    <p>\n      <strong>Budget:</strong><br>\n      {{ $('Google Shteets').item.json.Budget }}\n    </p>\n\n    <p>\n      <strong>Urgency:</strong><br>\n      {{ $('Google Shteets').item.json.Urgency }}\n    </p>\n\n    <p>\n      <strong>Client Message:</strong><br>\n      {{ $('Google Shteets').item.json.Message }}\n    </p>\n\n    <hr style=\"border: none; border-top: 1px solid #eeeeee; margin: 24px 0;\">\n\n    <h3>🤖 AI Qualification</h3>\n\n    <p>\n      <strong>Lead Score:</strong>\n      {{ $('Edit Fields').item.json.lead_score }}/10\n    </p>\n\n    <p>\n      <strong>Priority:</strong>\n      {{ $('Edit Fields').item.json.priority }}\n    </p>\n\n    <p>\n      <strong>AI Summary:</strong><br>\n      {{ $('Edit Fields').item.json['sumary '] }}\n    </p>\n\n    <div style=\"background-color: #f3f4f6; padding: 18px; border-radius: 8px; margin-top: 20px;\">\n\n      <strong>Recommended Next Action</strong>\n\n      <p style=\"margin-bottom: 0;\">\n        {{ $('Edit Fields').item.json.next_action }}\n      </p>\n\n    </div>\n\n    <p style=\"margin-top: 25px; font-size: 13px; color: #777;\">\n      ⚠️ This lead has been automatically classified as HIGH PRIORITY.\n    </p>\n\n  </div>\n\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        -1024
+      ],
+      "id": "7b8e8e76-fa6d-40f3-857c-d78a7555dddf",
+      "name": "Gmail branch A",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Configure in n8n"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sales@example.com",
+        "subject": "=New Lead - {{ $('Google Shteets').item.json.Name }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; background-color: #f5f6f8; padding: 30px;\">\n\n  <div style=\"background-color: #ffffff; border-radius: 12px; padding: 32px;\">\n\n    <div style=\"font-size: 13px; font-weight: bold; color: #666666; letter-spacing: 1px;\">\n      NEW SALES LEAD\n    </div>\n\n    <h1 style=\"font-size: 26px; margin: 8px 0 5px 0;\">\n      {{ $('Google Shteets').item.json['Company '] }}\n    </h1>\n\n    <p style=\"margin-top: 0; color: #666666;\">\n      {{ $('Google Shteets').item.json['Service '] }}\n    </p>\n\n    <hr style=\"border: 0; border-top: 1px solid #eeeeee; margin: 25px 0;\">\n\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr>\n        <td style=\"padding: 10px 0;\">\n          <strong>Lead Score</strong><br>\n          <span style=\"font-size: 24px;\">\n            {{ $('Edit Fields').item.json.lead_score }}/10\n          </span>\n        </td>\n\n        <td style=\"padding: 10px 0;\">\n          <strong>Priority</strong><br>\n          <span style=\"font-size: 18px;\">\n            {{ $('Edit Fields').item.json.priority }}\n          </span>\n        </td>\n      </tr>\n    </table>\n\n    <hr style=\"border: 0; border-top: 1px solid #eeeeee; margin: 25px 0;\">\n\n    <h3>Contact</h3>\n\n    <p>\n      <strong>{{ $('Google Shteets').item.json.Name }}</strong><br>\n      <a href=\"mailto:{{ $('Google Shteets').item.json.Email }}\">\n        {{ $('Google Shteets').item.json.Email }}\n      </a>\n    </p>\n\n    <h3 style=\"margin-top: 28px;\">Project Details</h3>\n\n    <table style=\"width: 100%; border-collapse: collapse;\">\n      <tr>\n        <td style=\"padding: 7px 0;\"><strong>Budget</strong></td>\n        <td style=\"padding: 7px 0;\">\n          {{ $('Google Shteets').item.json.Budget }}\n        </td>\n      </tr>\n\n      <tr>\n        <td style=\"padding: 7px 0;\"><strong>Urgency</strong></td>\n        <td style=\"padding: 7px 0;\">\n          {{ $('Google Shteets').item.json.Urgency }}\n        </td>\n      </tr>\n    </table>\n\n    <h3 style=\"margin-top: 28px;\">Client Message</h3>\n\n    <p style=\"line-height: 1.6; color: #444444;\">\n      {{ $('Google Shteets').item.json.Message }}\n    </p>\n\n    <hr style=\"border: 0; border-top: 1px solid #eeeeee; margin: 25px 0;\">\n\n    <h3>🤖 AI Analysis</h3>\n\n    <p style=\"line-height: 1.6; color: #444444;\">\n      {{ $('Edit Fields').item.json['sumary '] }}\n    </p>\n\n    <div style=\"background-color: #f5f6f8; border-radius: 8px; padding: 18px; margin-top: 22px;\">\n\n      <strong>Recommended Next Action</strong>\n\n      <p style=\"margin-bottom: 0; line-height: 1.6;\">\n        {{ $('Edit Fields').item.json.next_action }}\n      </p>\n\n    </div>\n\n    <p style=\"font-size: 12px; color: #999999; margin-top: 30px;\">\n      Lead automatically analyzed and qualified by the AI Lead Qualification System.\n    </p>\n\n  </div>\n\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        -832
+      ],
+      "id": "9c81896b-650d-4219-a6dd-d0e200ea5e99",
+      "name": "Gmail branch B",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Configure in n8n"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Submission": {
+      "main": [
+        [
+          {
+            "node": "Google Shteets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Shteets": {
+      "main": [
+        [
+          {
+            "node": "AI Analisys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Analisys": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Gmail branch A",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail branch B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
