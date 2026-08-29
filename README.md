@@ -1,165 +1,67 @@
- AI Lead Qualification System
+AI Lead Qualification System
 
-An AI-powered lead qualification and routing workflow built with n8n, OpenAI, Google Sheets, and Gmail.
+This is one of my first automation projects built with n8n.
 
-The system automatically collects incoming leads, stores their information, analyzes their potential using AI, assigns a lead score and priority, and routes them to the appropriate email notification flow.
+I wanted to build something that could actually be useful for a business, so I created a workflow that takes new leads from a form, analyzes them with AI and decides how they should be handled.
 
- 🎯 Problem
+How it works
 
-Businesses can receive leads with very different levels of purchase intent.
+When someone submits the form, the workflow collects information such as their name, company, email, service they are interested in, budget, urgency and message.
 
-Manually reviewing every enquiry takes time and can result in high-value opportunities being treated the same way as low-priority enquiries.
+The lead is then saved in Google Sheets.
 
-This project automates the initial qualification process so that businesses can identify promising leads faster and decide what action should be taken next.
+After that, the information is sent to OpenAI, which analyzes the lead and returns:
 
- ⚙️ How It Works
+- a short summary
+- lead score
+- priority
+- recommended next action
 
-The workflow follows this process:
+The workflow then uses this information to decide which path the lead should follow.
 
-  text
-Lead Form
-    ↓
+The basic flow looks like this:
+
+Form Submission
+      ↓
 Google Sheets
-    ↓
-OpenAI Analysis
-    ↓
-Structured Lead Data
-    ↓
-Priority Decision
-   ↙       ↘
-High      Standard
-Priority   Lead
-   ↓        ↓
-Gmail     Gmail
-Alert     Notification
-```
+      ↓
+OpenAI
+      ↓
+Process AI Response
+      ↓
+     IF
+   ↙    ↘
+High   Standard
+  ↓       ↓
+Gmail   Gmail
 
- 1. Lead Capture
+Depending on the result, an HTML email is automatically generated with the lead information and AI analysis.
 
-A potential customer submits a form containing information such as:
+The email contains the contact details, company, budget, urgency, lead score, priority and the recommended next action.
 
-- Name
-- Company
-- Email
-- Requested service
-- Budget
-- Urgency
-- Message
+Technologies I used
 
- 2. CRM Data Storage
+- n8n
+- OpenAI API
+- Google Sheets
+- Gmail
+- HTML
+- JSON
 
-The submitted lead is automatically added to Google Sheets, which acts as a lightweight CRM and keeps a record of incoming opportunities.
+What I learned
 
- 3. AI Lead Analysis
+This project helped me understand how data moves between different applications and how APIs and AI models can be used inside an automated workflow.
 
-The lead information is sent to an OpenAI model for analysis.
+I also worked with conditional logic, dynamic data, JSON responses and HTML emails.
 
-The AI evaluates the enquiry and produces structured information including:
+I'm currently learning Python and software engineering, so I plan to keep improving this project as my programming skills develop.
 
-- Lead summary
-- Lead score
-- Priority
-- Recommended next action
+Workflow file
 
- 4. Lead Routing
+The n8n workflow is included in this repository:
 
-An IF decision node evaluates the processed lead and routes it to the appropriate branch.
+AI-Powered_CRM_Lead_Qualification_Workflow_PUBLIC.json
 
-This allows higher-priority opportunities to be separated from standard leads automatically.
+The public version has been cleaned of my personal credentials and configuration.
 
- 5. Automated Email Notification
-
-The system sends a dynamically generated **HTML email through Gmail** containing the relevant lead information and AI analysis.
-
-The notification includes:
-
-- Contact information
-- Company
-- Requested service
-- Budget
-- Urgency
-- Lead score
-- Priority
-- AI-generated summary
-- Recommended next action
-
- 🧠 Example AI Output
-
-```text
-Lead Score: 8/10
-Priority: High
-
-AI Summary:
-The prospect has demonstrated strong purchase intent
-and has provided a realistic project budget and timeline.
-
-Recommended Next Action:
-Schedule a discovery call to clarify project requirements
-and prepare a tailored proposal.
-```
-
- 🛠️ Tech Stack
-
-- n8n — workflow orchestration
-- OpenAI API — AI-powered lead analysis
-- Google Sheets — lead storage / lightweight CRM
-- Gmail — automated notifications
-- HTML — formatted email notifications
-- JSON — structured workflow and data exchange
-
- 💡 Skills Demonstrated
-
-This project demonstrates practical experience with:
-
-- Business process automation
-- Workflow design
-- AI integration
-- Prompt engineering
-- Structured AI outputs
-- Conditional routing
-- API-based integrations
-- Dynamic data mapping
-- HTML email generation
-- JSON-based workflows
-
- 🔐 Security
-
-The workflow included in this repository is a sanitized portfolio version.
-
-Personal information, credential identifiers, private Google Sheets identifiers, and environment-specific configuration have been removed or replaced with placeholders.
-
-No API keys, passwords, or authentication tokens are included.
-
- 📁 Repository
-
-The exported n8n workflow is available here:
-
-`AI-Powered_CRM_Lead_Qualification_Workflow_PUBLIC.json`
-
-To use the workflow, import the JSON file into n8n and configure your own:
-
-- OpenAI credentials
-- Google Sheets credentials and spreadsheet
-- Gmail credentials
-- Destination email address
-
- Future Improvements
-
-Potential future improvements include:
-
-- Dedicated CRM integration
-- Automated follow-up sequences
-- Lead assignment to sales representatives
-- Calendar integration for discovery calls
-- Lead analytics dashboard
-- Duplicate lead detection
-- More advanced rule-based and AI-assisted scoring
-- Webhook/API integration with external websites
-
----
-
- Project Status
-
-Working prototype / Portfolio Project**
-
-Built as part of my practical learning in AI automation and software engineering.
+If you want to test it, you will need to import the JSON file into n8n and connect your own OpenAI, Google Sheets and Gmail credentials.
